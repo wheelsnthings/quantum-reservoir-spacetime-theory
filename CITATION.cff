@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use or reference this framework, please cite it as below."
+title: "Quantum Reservoir Spacetime Theory (QRST)"
+version: "1.0"
+date-released: 2026
+authors:
+  - family-names: "Schuman"
+    given-names: "Kaden Paul"
+    orcid: ""
+repository-code: "https://github.com/wheelsnthings/QRST"
+license: "CC-BY-4.0"
+
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Schuman"
+      given-names: "Kaden Paul"
+  title: "Quantum Reservoir Spacetime Theory: An Exploratory Framework for Emergent Spacetime"
+  year: 2026
+  publisher: "GitHub"
+  url: "https://github.com/wheelsnthings/QRST"

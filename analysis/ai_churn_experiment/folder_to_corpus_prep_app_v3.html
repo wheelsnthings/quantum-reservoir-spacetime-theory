@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corpus Prep v3</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel2: #1f2430;
+      --text: #e8ecf1;
+      --muted: #a9b3c1;
+      --accent: #66b3ff;
+      --good: #7bd88f;
+      --warn: #ffcb6b;
+      --bad: #ff6b6b;
+      --border: #2a3140;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { color: var(--muted); line-height: 1.45; }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    button, input[type="number"] {
+      background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 14px;
+    }
+    button { cursor: pointer; }
+    button.primary { background: #1d4f91; border-color: #296cc0; }
+    button.good { background: #1f6f43; border-color: #2a995c; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    label { color: var(--muted); font-size: 14px; }
+    .small { font-size: 12px; color: var(--muted); }
+    .path {
+      background: #11151d; border: 1px dashed var(--border); border-radius: 10px;
+      padding: 10px; min-height: 42px; color: var(--muted); word-break: break-all;
+    }
+    textarea, pre {
+      width: 100%; min-height: 220px; background: #0c0f14; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow: auto;
+      font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+    }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--accent); }
+    .pill {
+      display: inline-block; padding: 3px 8px; border: 1px solid var(--border);
+      border-radius: 999px; font-size: 12px; color: var(--muted); margin-right: 6px; margin-bottom: 6px;
+    }
+    .goodtxt{ color: var(--good); } .warntxt{ color: var(--warn); } .badtxt{ color: var(--bad);}
+    .cols2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width: 900px){ .grid, .cols2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Corpus Prep v3</h1>
+  <p>Pick an input folder, then write a ready-to-index AI corpus directly into an output folder. No ZIP file drama. Designed for Chrome or Edge.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1) Input</h3>
+      <div class="row">
+        <input id="folderInput" type="file" webkitdirectory directory multiple />
+      </div>
+      <div class="path" id="inputSummary">No input folder selected yet.</div>
+
+      <div class="row" style="margin-top:14px;">
+        <button id="outputBtn" class="primary">Choose Output Folder</button>
+        <button id="buildBtn" class="good" disabled>Build Corpus</button>
+      </div>
+      <div class="path" id="outputSummary">No output folder selected yet.</div>
+
+      <div class="cols2" style="margin-top:14px;">
+        <div>
+          <label for="chunkChars">AI-ready target chunk size (characters)</label><br>
+          <input id="chunkChars" type="number" min="800" max="20000" step="100" value="4000" />
+          <div class="small">Good default for local indexing: 3000–5000 chars.</div>
+        </div>
+        <div>
+          <label for="chunkOverlap">Chunk overlap (characters)</label><br>
+          <input id="chunkOverlap" type="number" min="0" max="2000" step="50" value="250" />
+          <div class="small">Small overlap helps retrieval near chunk boundaries.</div>
+        </div>
+      </div>
+
+      <details open>
+        <summary>Supported file types</summary>
+        <div style="margin-top:10px;">
+          <span class="pill">txt</span><span class="pill">md</span><span class="pill">json</span><span class="pill">yaml</span><span class="pill">yml</span>
+          <span class="pill">ini</span><span class="pill">csv</span><span class="pill">html</span><span class="pill">htm</span>
+          <span class="pill">pdf</span><span class="pill">docx</span>
+          <span class="pill">xlsx</span><span class="pill">xlsm</span><span class="pill">xls</span><span class="pill">xlsb</span><span class="pill">ods</span>
+          <span class="pill">ino</span><span class="pill">cpp</span><span class="pill">h</span><span class="pill">hpp</span><span class="pill">c</span>
+          <span class="pill">py</span><span class="pill">js</span><span class="pill">ts</span><span class="pill">css</span><span class="pill">xml</span>
+        </div>
+      </details>
+
+      <details>
+        <summary>Skipped folders</summary>
+        <div style="margin-top:10px;">
+          <span class="pill">.git</span><span class="pill">.pio</span><span class="pill">.vscode</span><span class="pill">libdeps</span>
+          <span class="pill">__pycache__</span><span class="pill">node_modules</span><span class="pill">build</span><span class="pill">dist</span>
+          <span class="pill">.venv</span><span class="pill">venv</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>2) Status</h3>
+      <pre id="statusBox">Waiting for input.</pre>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:16px;">
+    <div class="card">
+      <h3>Preview: cleaned master corpus</h3>
+      <textarea id="cleanedPreview" readonly placeholder="Nothing yet."></textarea>
+    </div>
+    <div class="card">
+      <h3>Preview: manifest.json</h3>
+      <textarea id="manifestPreview" readonly placeholder="Nothing yet."></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const SUPPORTED_EXTS = new Set([
+    'txt','md','json','yaml','yml','ini','csv','html','htm','xml',
+    'pdf','docx',
+    'xlsx','xlsm','xls','xlsb','ods',
+    'ino','cpp','h','hpp','c','py','js','ts','css'
+  ]);
+
+  const SKIP_DIR_NAMES = new Set([
+    '.git','.pio','.vscode','libdeps','__pycache__','node_modules','build','dist','.venv','venv'
+  ]);
+
+  const TEXTISH_EXTS = new Set([
+    'txt','md','json','yaml','yml','ini','csv','html','htm','xml',
+    'ino','cpp','h','hpp','c','py','js','ts','css'
+  ]);
+
+  const folderInput = document.getElementById('folderInput');
+  const outputBtn = document.getElementById('outputBtn');
+  const buildBtn = document.getElementById('buildBtn');
+  const inputSummary = document.getElementById('inputSummary');
+  const outputSummary = document.getElementById('outputSummary');
+  const statusBox = document.getElementById('statusBox');
+  const cleanedPreview = document.getElementById('cleanedPreview');
+  const manifestPreview = document.getElementById('manifestPreview');
+  const chunkCharsEl = document.getElementById('chunkChars');
+  const chunkOverlapEl = document.getElementById('chunkOverlap');
+
+  let outputDirHandle = null;
+  let selectedFiles = [];
+
+  function setStatus(msg, append=false) {
+    if (append) statusBox.textContent += '\n' + msg;
+    else statusBox.textContent = msg;
+  }
+
+  function nowIso() { return new Date().toISOString(); }
+
+  function sanitizeName(name) {
+    return name.replace(/[<>:"/\\|?*\x00-\x1F]/g, '_').replace(/\s+/g, ' ').trim();
+  }
+
+  function baseName(path) {
+    const parts = path.split('/');
+    return parts[parts.length - 1] || path;
+  }
+
+  function extOf(path) {
+    const idx = path.lastIndexOf('.');
+    return idx >= 0 ? path.slice(idx + 1).toLowerCase() : '';
+  }
+
+  function shouldSkipPath(relPath) {
+    const parts = relPath.split('/');
+    return parts.some(p => SKIP_DIR_NAMES.has(p));
+  }
+
+  function normalizeText(s) {
+    return (s || '')
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .replace(/\u0000/g, '')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function chunkText(text, maxChars=4000, overlap=250) {
+    text = normalizeText(text);
+    if (!text) return [];
+    const chunks = [];
+    let i = 0;
+    while (i < text.length) {
+      let end = Math.min(i + maxChars, text.length);
+      if (end < text.length) {
+        // prefer a nearby newline boundary
+        const lookback = text.lastIndexOf('\n', end);
+        if (lookback > i + Math.floor(maxChars * 0.6)) end = lookback;
+      }
+      const piece = text.slice(i, end).trim();
+      if (piece) chunks.push(piece);
+      if (end >= text.length) break;
+      i = Math.max(0, end - overlap);
+    }
+    return chunks;
+  }
+
+  async function ensureLib(name, url, testFn) {
+    if (testFn()) return;
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error(`Failed to load ${name} from ${url}`));
+      document.head.appendChild(s);
+    });
+    if (!testFn()) throw new Error(`Loaded ${name}, but it was not available.`);
+  }
+
+  async function ensurePdfJs() {
+    if (window.pdfjsLib) return;
+    await ensureLib(
+      'pdf.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.js',
+      () => !!window.pdfjsLib
+    );
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.js';
+  }
+
+  async function ensureMammoth() {
+    await ensureLib(
+      'mammoth',
+      'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js',
+      () => !!window.mammoth
+    );
+  }
+
+  async function ensureXlsx() {
+    await ensureLib(
+      'xlsx',
+      'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+      () => !!window.XLSX
+    );
+  }
+
+  async function readAsArrayBuffer(file) {
+    return await file.arrayBuffer();
+  }
+
+  async function readAsText(file) {
+    return await file.text();
+  }
+
+  async function extractPdf(file) {
+    await ensurePdfJs();
+    const data = new Uint8Array(await readAsArrayBuffer(file));
+    const pdf = await window.pdfjsLib.getDocument({ data }).promise;
+    const sections = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const txt = normalizeText(tc.items.map(x => x.str).join(' '));
+      if (txt) {
+        sections.push({
+          section: `page:${p}`,
+          extraction_method: 'pdfjs',
+          text: txt
+        });
+      }
+    }
+    return sections;
+  }
+
+  async function extractDocx(file) {
+    await ensureMammoth();
+    const buf = await readAsArrayBuffer(file);
+    const result = await window.mammoth.extractRawText({ arrayBuffer: buf });
+    const txt = normalizeText(result.value || '');
+    return txt ? [{ section: 'document', extraction_method: 'mammoth', text: txt }] : [];
+  }
+
+  async function extractSpreadsheet(file) {
+    await ensureXlsx();
+    const data = await readAsArrayBuffer(file);
+    const wb = window.XLSX.read(data, { type: 'array' });
+    const sections = [];
+    for (const sheetName of wb.SheetNames) {
+      const ws = wb.Sheets[sheetName];
+      const rows = window.XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+      const lines = [];
+      const maxRows = 1000;
+      const maxCols = 80;
+      for (let r = 0; r < Math.min(rows.length, maxRows); r++) {
+        const row = rows[r].slice(0, maxCols).map(v => String(v).trim()).filter(Boolean);
+        if (row.length) lines.push(row.join(' | '));
+      }
+      const txt = normalizeText(lines.join('\n'));
+      if (txt) {
+        sections.push({
+          section: `sheet:${sheetName}`,
+          extraction_method: 'xlsx-js',
+          text: txt
+        });
+      }
+    }
+    return sections;
+  }
+
+  async function extractFile(file, relPath) {
+    const ext = extOf(relPath);
+    if (TEXTISH_EXTS.has(ext)) {
+      const txt = normalizeText(await readAsText(file));
+      return txt ? [{ section: 'file', extraction_method: 'plain-text', text: txt }] : [];
+    }
+    if (ext === 'pdf') return await extractPdf(file);
+    if (ext === 'docx') return await extractDocx(file);
+    if (['xlsx','xlsm','xls','xlsb','ods'].includes(ext)) return await extractSpreadsheet(file);
+    return [];
+  }
+
+  function buildRawCorpus(extractedDocs) {
+    let out = '';
+    for (const doc of extractedDocs) {
+      out += '######################################################################\n';
+      out += `DOCUMENT_ID: ${doc.document_id}\n`;
+      out += `SOURCE_PATH: ${doc.source_path}\n`;
+      out += `SOURCE_NAME: ${doc.source_name}\n`;
+      out += `SOURCE_TYPE: ${doc.source_type}\n`;
+      out += `SOURCE_MODIFIED: ${doc.source_modified}\n`;
+      out += `SECTION: ${doc.section}\n`;
+      out += `EXTRACTION_METHOD: ${doc.extraction_method}\n`;
+      out += `STATUS: extracted\n`;
+      out += '######################################################################\n\n';
+      out += doc.text + '\n\n';
+      out += '######################################################################\n';
+      out += `END_DOCUMENT_ID: ${doc.document_id}\n`;
+      out += '######################################################################\n\n';
+    }
+    return out.trim() + '\n';
+  }
+
+  function cleanTextDeterministic(text) {
+    const lines = normalizeText(text).split('\n');
+    const out = [];
+    const seen = new Set();
+    for (let line of lines) {
+      line = line.trim();
+      if (!line) continue;
+      if (line.length < 2) continue;
+      if (/^(page \d+|untitled|readme)$/i.test(line)) continue;
+      if (/^[\W_]+$/.test(line)) continue;
+      const key = line.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(line);
+    }
+    return normalizeText(out.join('\n'));
+  }
+
+  function buildCleanedMaster(extractedDocs) {
+    let out = '';
+    let cleanedId = 1;
+    for (const doc of extractedDocs) {
+      const cleaned = cleanTextDeterministic(doc.text);
+      if (!cleaned) continue;
+      const cid = String(cleanedId).padStart(6, '0');
+      out += '======================================================================\n';
+      out += `CLEANED_ENTRY_ID: ${cid}\n`;
+      out += `DERIVED_FROM: ${doc.document_id}\n`;
+      out += `SOURCE_PATH: ${doc.source_path}\n`;
+      out += `SOURCE_TYPE: ${doc.source_type}\n`;
+      out += `TOPIC: general\n`;
+      out += `CONFIDENCE: medium\n`;
+      out += `KEEP_REASON: deterministic cleanup retained meaningful text\n`;
+      out += '======================================================================\n\n';
+      out += cleaned + '\n\n';
+      out += '======================================================================\n';
+      out += `END_CLEANED_ENTRY_ID: ${cid}\n`;
+      out += '======================================================================\n\n';
+      cleanedId++;
+    }
+    return out.trim() + '\n';
+  }
+
+  function buildAiReadyFiles(extractedDocs, maxChars, overlap) {
+    const files = [];
+    let globalId = 1;
+    for (const doc of extractedDocs) {
+      const cleaned = cleanTextDeterministic(doc.text);
+      if (!cleaned) continue;
+      const chunks = chunkText(cleaned, maxChars, overlap);
+      const stem = sanitizeName(baseName(doc.source_name).replace(/\.[^.]+$/, '')) || 'document';
+      chunks.forEach((chunk, idx) => {
+        const fileNum = String(globalId).padStart(4, '0');
+        const partNum = String(idx + 1).padStart(3, '0');
+        const fname = `${fileNum}_${stem}_part_${partNum}.txt`;
+        const body =
+`######################################################################
+AI_READY_ID: ${fileNum}
+DERIVED_FROM: ${doc.document_id}
+SOURCE_PATH: ${doc.source_path}
+SOURCE_NAME: ${doc.source_name}
+SOURCE_TYPE: ${doc.source_type}
+SOURCE_MODIFIED: ${doc.source_modified}
+SECTION: ${doc.section}
+CHUNK_PART: ${idx + 1}
+EXTRACTION_METHOD: ${doc.extraction_method}
+######################################################################
+
+${chunk}
+
+######################################################################
+END_AI_READY_ID: ${fileNum}
+######################################################################
+`;
+        files.push({ name: fname, content: body });
+      });
+      globalId++;
+    }
+    return files;
+  }
+
+  async function writeFile(handle, content) {
+    const writable = await handle.createWritable();
+    await writable.write(content);
+    await writable.close();
+  }
+
+  async function writeTextFile(dirHandle, name, content) {
+    const h = await dirHandle.getFileHandle(name, { create: true });
+    await writeFile(h, content);
+  }
+
+  async function getOrCreateSubdir(parent, name) {
+    return await parent.getDirectoryHandle(name, { create: true });
+  }
+
+  async function buildCorpus() {
+    if (!selectedFiles.length) {
+      alert('Pick an input folder first.');
+      return;
+    }
+    if (!outputDirHandle) {
+      alert('Choose an output folder first.');
+      return;
+    }
+
+    buildBtn.disabled = true;
+    try {
+      const maxChars = parseInt(chunkCharsEl.value || '4000', 10);
+      const overlap = parseInt(chunkOverlapEl.value || '250', 10);
+
+      setStatus('Scanning selected files...');
+      const useful = [];
+      let supportedCount = 0;
+      let skippedCount = 0;
+
+      for (const f of selectedFiles) {
+        const relPath = f.webkitRelativePath || f.name;
+        if (shouldSkipPath(relPath)) {
+          skippedCount++;
+          continue;
+        }
+        const ext = extOf(relPath);
+        if (!SUPPORTED_EXTS.has(ext)) {
+          skippedCount++;
+          continue;
+        }
+        useful.push({ file: f, relPath, ext });
+        supportedCount++;
+      }
+
+      setStatus(`Useful files found: ${useful.length}\nStarting extraction...`);
+      const extractedDocs = [];
+      const failures = [];
+      let docId = 1;
+      for (let i = 0; i < useful.length; i++) {
+        const item = useful[i];
+        setStatus(`Extracting ${i + 1}/${useful.length}: ${item.relPath}`);
+        try {
+          const parts = await extractFile(item.file, item.relPath);
+          for (const part of parts) {
+            const id = String(docId).padStart(6, '0');
+            extractedDocs.push({
+              document_id: id,
+              source_path: item.relPath,
+              source_name: baseName(item.relPath),
+              source_type: item.ext,
+              source_modified: item.file.lastModified ? new Date(item.file.lastModified).toISOString() : '',
+              section: part.section,
+              extraction_method: part.extraction_method,
+              text: part.text
+            });
+            docId++;
+          }
+        } catch (err) {
+          failures.push({ path: item.relPath, reason: String(err) });
+        }
+      }
+
+      setStatus(`Building outputs...\nExtracted document sections: ${extractedDocs.length}`, true);
+
+      const rawCorpus = buildRawCorpus(extractedDocs);
+      const cleanedMaster = buildCleanedMaster(extractedDocs);
+      const aiReadyFiles = buildAiReadyFiles(extractedDocs, maxChars, overlap);
+
+      const manifest = {
+        root_folder_name: selectedFiles[0]?.webkitRelativePath?.split('/')[0] || '(unknown)',
+        generated_at: nowIso(),
+        stats: {
+          files_selected_by_browser: selectedFiles.length,
+          files_supported: supportedCount,
+          files_skipped: skippedCount,
+          extracted_document_sections: extractedDocs.length,
+          ai_ready_files_written: aiReadyFiles.length,
+          failures: failures.length
+        },
+        config: {
+          chunk_chars: maxChars,
+          chunk_overlap: overlap,
+          supported_exts: Array.from(SUPPORTED_EXTS).sort(),
+          skipped_dirs: Array.from(SKIP_DIR_NAMES).sort()
+        },
+        outputs: {
+          raw_corpus: 'AI_CORPUS_EXPORT/raw/00_raw_indexed_corpus.txt',
+          manifest: 'AI_CORPUS_EXPORT/manifest/01_manifest.json',
+          cleaned_master: 'AI_CORPUS_EXPORT/cleaned/02_cleaned_master_corpus.txt',
+          ai_ready_folder: 'AI_CORPUS_EXPORT/ai_ready/'
+        },
+        failures
+      };
+
+      setStatus('Writing files to output folder...', true);
+
+      const root = await getOrCreateSubdir(outputDirHandle, 'AI_CORPUS_EXPORT');
+      const rawDir = await getOrCreateSubdir(root, 'raw');
+      const cleanedDir = await getOrCreateSubdir(root, 'cleaned');
+      const manifestDir = await getOrCreateSubdir(root, 'manifest');
+      const aiDir = await getOrCreateSubdir(root, 'ai_ready');
+
+      await writeTextFile(rawDir, '00_raw_indexed_corpus.txt', rawCorpus);
+      await writeTextFile(cleanedDir, '02_cleaned_master_corpus.txt', cleanedMaster);
+      await writeTextFile(manifestDir, '01_manifest.json', JSON.stringify(manifest, null, 2));
+
+      for (let i = 0; i < aiReadyFiles.length; i++) {
+        const af = aiReadyFiles[i];
+        setStatus(`Writing AI-ready files ${i + 1}/${aiReadyFiles.length}: ${af.name}`);
+        await writeTextFile(aiDir, af.name, af.content);
+      }
+
+      cleanedPreview.value = cleanedMaster.slice(0, 25000);
+      manifestPreview.value = JSON.stringify(manifest, null, 2);
+
+      setStatus(
+        `Done.\n` +
+        `Useful files: ${useful.length}\n` +
+        `Extracted sections: ${extractedDocs.length}\n` +
+        `AI-ready files: ${aiReadyFiles.length}\n` +
+        `Output folder written:\nAI_CORPUS_EXPORT/\n\n` +
+        `Point your local AI indexer at:\nAI_CORPUS_EXPORT/ai_ready`
+      );
+    } catch (err) {
+      console.error(err);
+      setStatus(`Failed:\n${String(err)}`);
+      alert(`Build failed:\n${String(err)}`);
+    } finally {
+      buildBtn.disabled = false;
+    }
+  }
+
+  folderInput.addEventListener('change', () => {
+    selectedFiles = Array.from(folderInput.files || []);
+    if (!selectedFiles.length) {
+      inputSummary.textContent = 'No input folder selected yet.';
+      buildBtn.disabled = true;
+      return;
+    }
+    const rootName = selectedFiles[0].webkitRelativePath.split('/')[0];
+    inputSummary.textContent =
+      `Selected folder: ${rootName}\nFiles visible to browser: ${selectedFiles.length}`;
+    buildBtn.disabled = !outputDirHandle;
+    setStatus('Input folder selected. Choose an output folder, then build.');
+  });
+
+  outputBtn.addEventListener('click', async () => {
+    if (!window.showDirectoryPicker) {
+      alert('This browser does not support direct folder output.\nUse Chrome or Edge.');
+      return;
+    }
+    try {
+      outputDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      outputSummary.textContent = 'Output folder selected successfully.';
+      buildBtn.disabled = !selectedFiles.length;
+      setStatus('Output folder selected. Ready to build.');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      console.error(err);
+      alert(`Could not select output folder:\n${String(err)}`);
+    }
+  });
+
+  buildBtn.addEventListener('click', buildCorpus);
+
+  if (!window.showDirectoryPicker) {
+    setStatus('Use Chrome or Edge for direct folder output. This browser lacks the File System Access API.');
+  }
+})();
+</script>
+</body>
+</html>

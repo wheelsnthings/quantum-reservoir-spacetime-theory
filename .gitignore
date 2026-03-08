@@ -1,0 +1,73 @@
+# -----------------------------
+# OS / System Files
+# -----------------------------
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# -----------------------------
+# Microsoft Office Temporary Files
+# -----------------------------
+
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.pptx
+
+
+# -----------------------------
+# Backup / Temporary Files
+# -----------------------------
+
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+
+
+# -----------------------------
+# Editor / IDE Files
+# -----------------------------
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# -----------------------------
+# Python Cache
+# -----------------------------
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+
+# -----------------------------
+# Logs
+# -----------------------------
+
+*.log
+
+
+# -----------------------------
+# Generated / Local Data
+# -----------------------------
+
+*.cache
+*.db
+
+
+# -----------------------------
+# Large Local Exports
+# -----------------------------
+
+AI_CORPUS_EXPORT/raw/
+AI_CORPUS_EXPORT/cleaned/
+AI_CORPUS_EXPORT/ai_ready/

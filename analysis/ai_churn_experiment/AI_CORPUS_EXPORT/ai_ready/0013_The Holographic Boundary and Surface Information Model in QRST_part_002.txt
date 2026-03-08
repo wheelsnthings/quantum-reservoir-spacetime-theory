@@ -1,0 +1,21 @@
+######################################################################
+AI_READY_ID: 0013
+DERIVED_FROM: 000013
+SOURCE_PATH: qrst/The Holographic Boundary and Surface Information Model in QRST.docx
+SOURCE_NAME: The Holographic Boundary and Surface Information Model in QRST.docx
+SOURCE_TYPE: docx
+SOURCE_MODIFIED: 2025-03-25T00:09:37.405Z
+SECTION: document
+CHUNK_PART: 2
+EXTRACTION_METHOD: mammoth
+######################################################################
+
+jected information from the depths.
+You never see the entire reservoir — only what emerges on the ever-changing skin of the quantum sea.
+The "hologram" is not a fake — it’s the real expression of reality, emerging from an invisible source.
+Conclusion
+In QRST, the holographic principle is not just a black hole property — it’s a universal structure of emergence. Every point in space is a holographic node, pulling structured information from the reservoir. The geometry, density, and behavior of that information at the surface defines all observable reality, from spacetime and mass to consciousness and causality.
+
+######################################################################
+END_AI_READY_ID: 0013
+######################################################################

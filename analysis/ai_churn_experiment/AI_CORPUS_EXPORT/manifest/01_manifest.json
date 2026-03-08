@@ -1,0 +1,63 @@
+{
+  "root_folder_name": "qrst",
+  "generated_at": "2026-03-08T01:27:33.569Z",
+  "stats": {
+    "files_selected_by_browser": 46,
+    "files_supported": 44,
+    "files_skipped": 2,
+    "extracted_document_sections": 44,
+    "ai_ready_files_written": 103,
+    "failures": 0
+  },
+  "config": {
+    "chunk_chars": 4000,
+    "chunk_overlap": 250,
+    "supported_exts": [
+      "c",
+      "cpp",
+      "css",
+      "csv",
+      "docx",
+      "h",
+      "hpp",
+      "htm",
+      "html",
+      "ini",
+      "ino",
+      "js",
+      "json",
+      "md",
+      "ods",
+      "pdf",
+      "py",
+      "ts",
+      "txt",
+      "xls",
+      "xlsb",
+      "xlsm",
+      "xlsx",
+      "xml",
+      "yaml",
+      "yml"
+    ],
+    "skipped_dirs": [
+      ".git",
+      ".pio",
+      ".venv",
+      ".vscode",
+      "__pycache__",
+      "build",
+      "dist",
+      "libdeps",
+      "node_modules",
+      "venv"
+    ]
+  },
+  "outputs": {
+    "raw_corpus": "AI_CORPUS_EXPORT/raw/00_raw_indexed_corpus.txt",
+    "manifest": "AI_CORPUS_EXPORT/manifest/01_manifest.json",
+    "cleaned_master": "AI_CORPUS_EXPORT/cleaned/02_cleaned_master_corpus.txt",
+    "ai_ready_folder": "AI_CORPUS_EXPORT/ai_ready/"
+  },
+  "failures": []
+}

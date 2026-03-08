@@ -1,0 +1,48 @@
+######################################################################
+AI_READY_ID: 0029
+DERIVED_FROM: 000029
+SOURCE_PATH: qrst/phenomena_&_interpretations/Hubble Tension in QRST.docx
+SOURCE_NAME: Hubble Tension in QRST.docx
+SOURCE_TYPE: docx
+SOURCE_MODIFIED: 2025-03-24T23:21:51.467Z
+SECTION: document
+CHUNK_PART: 1
+EXTRACTION_METHOD: mammoth
+######################################################################
+
+Hubble Tension in QRST
+Overview
+The Hubble Tension refers to the disagreement between two major methods of measuring the universe’s expansion rate (Hubble constant, H₀):
+Early universe measurements (from the CMB) yield lower values (~67 km/s/Mpc).
+Late universe measurements (from supernovae/Cepheids) yield higher values (~73 km/s/Mpc).
+This discrepancy challenges the standard cosmological model (ΛCDM), which assumes a constant expansion rate driven by a uniform cosmological constant.
+QRST Interpretation
+In Quantum Reservoir Spacetime Theory, cosmic expansion isn’t driven by a static metric — it’s the result of ongoing spacetime emergence from the quantum reservoir, governed by a local Emergence Factor (EF).
+Core Reframe:
+Early measurements see a low-EF universe → slower spacetime emergence.
+Late measurements see a higher EF → faster emergence now.
+The tension isn’t a contradiction — it’s a natural consequence of EF evolving over time.
+Key Concepts
+EF is a dynamic quantity that controls the rate at which spacetime emerges.
+The universe’s expansion rate is directly tied to EF, which increases as mass density lowers over time.
+The speed of light also varies with EF:
+c(x)=c0S(x)
+so light propagating through different EF zones could appear stretched or compressed, skewing observations.
+Reservoir Analogy
+Imagine the surface of the reservoir being stretched upward at different rates:
+Early on: thick, heavy water → slow upward stretching (low EF).
+Later: thinner water → faster stretching (high EF). This natural change explains why different expansion rates are observed in different epochs.
+Implications
+No need for a static cosmological constant — expansion is an emergent, evolving process.
+The Hubble constant becomes a local, time-sensitive measure, not a universal one.
+Light travel time and redshift could be distorted by EF gradients, affecting how we calculate distances and time.
+Speculative Extensions
+Reprocessing redshift and distance data with EF in mind could unify early and late H₀ measurements.
+May explain other anomalies in cosmic lensing, void expansion, or variable star observations.
+Helps tie cosmic evolution to mass distribution — as black holes grow, EF lowers, reducing future emergence and eventually triggering a reset (new cycle).
+Conclusion
+In QRST, the Hubble Tension is not a problem — it’s a feature. It reflects the changing relationship between spacetime and the reservoir, mediated by the Emergence Factor. What standard cosmology sees as a contradiction, QRST sees as confirmation of a living, evolving universe where spacetime itself is actively unfolding.
+
+######################################################################
+END_AI_READY_ID: 0029
+######################################################################

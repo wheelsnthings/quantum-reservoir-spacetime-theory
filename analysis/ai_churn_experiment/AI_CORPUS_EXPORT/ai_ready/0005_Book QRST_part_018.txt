@@ -1,0 +1,77 @@
+######################################################################
+AI_READY_ID: 0005
+DERIVED_FROM: 000005
+SOURCE_PATH: qrst/Book QRST.docx
+SOURCE_NAME: Book QRST.docx
+SOURCE_TYPE: docx
+SOURCE_MODIFIED: 2025-03-31T23:12:18.388Z
+SECTION: document
+CHUNK_PART: 18
+EXTRACTION_METHOD: mammoth
+######################################################################
+
+Cosmological Constant
+Output energy from structured emergence (not raw vacuum potential)
+Appendix C – Experiment Index
+Refer to Chapter 14 for full details.
+Experiment
+Goal
+QRST Relevance
+c(x) Variation
+Detect non-constant light speed
+EF fluctuation
+Double Slit with EF Modulation
+Observe collapse conditions
+Emergence behavior
+Frame-Dragging Interferometry
+Measure rotational EF strain
+Geometry coupling
+Analogue Systems
+Simulate surface emergence
+BECs, superfluids
+References & Reading List
+These are not citations, but inspirational and foundational works that informed or paralleled elements of QRST. A proper reference list can be added if/when QRST moves toward academic publication.
+Core Concepts:
+Albert Einstein – General Relativity
+Max Planck – Quantum Hypothesis
+Niels Bohr – Quantum Interpretation
+David Bohm – Implicate Order & Nonlocality
+Stephen Hawking – Black Hole Thermodynamics
+Gerard 't Hooft & Leonard Susskind – Holographic Principle
+Roger Penrose – Conformal Cyclic Cosmology
+Carlo Rovelli – Loop Quantum Gravity
+Nassim Haramein – Vacuum Structure & Nonstandard Models (non-mainstream, referenced as conceptual parallel)
+Erik Verlinde – Emergent Gravity Theory
+Glossary of Terms (QRST Context)
+Term
+Definition
+Reservoir
+The deeper, hidden field of quantum information from which spacetime, matter, and energy emerge
+Emergence
+The process by which structure arises from the reservoir onto the surface (reality)
+EF (Emergence Factor)
+The “tension” of emergence; determines structure, timeflow, and behavior of systems
+Surface
+The layer of reality we experience—space, time, matter—where emergence manifests
+Structured Emergence
+Highly ordered forms like particles, fields, and geometry
+c(x)
+Variable speed of light depending on local EF and surface conditions
+Black Hole
+Collapse point where EF overwhelms emergence; information reenters the reservoir
+White Hole
+The reservoir surface itself; the outflow of emergence—aka the observable universe
+Entanglement
+Co-emergence of multiple particles from the same underlying pattern in the reservoir
+Reintegration
+When surface structure collapses and returns to the reservoir (e.g., via black holes)
+Oscillating Universe
+A cycle of emergence, collapse, and re-emergence shaped by EF dynamics
+Emergence Resolution
+The process of “choosing” a structure when interacting with a quantum system
+Phase Transition (Cosmic)
+Large-scale shifts in EF resulting in rapid emergence (e.g., Big Bang analog)
+
+######################################################################
+END_AI_READY_ID: 0005
+######################################################################
