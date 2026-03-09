@@ -123,6 +123,9 @@ Constructive feedback, questions, and alternative perspectives are welcome.
 
 Independent Research Project
 
+ORCID: https://orcid.org/0009-0002-8434-200X  
+GitHub: https://github.com/wheelsnthings
+
 ---
 
 ## Final Note
