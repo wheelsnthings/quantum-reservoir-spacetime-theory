@@ -6,7 +6,7 @@ date-released: 2026
 authors:
   - family-names: "Schuman"
     given-names: "Kaden Paul"
-    orcid: ""
+    orcid: https://orcid.org/0009-0002-8434-200X
 repository-code: "https://github.com/wheelsnthings/QRST"
 license: "CC-BY-4.0"
 
